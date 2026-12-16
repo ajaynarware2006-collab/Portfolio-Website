@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Portfolio 2026</title>
+<meta name="claude:search" content="Dark gold personal portfolio website for a web designer. The hero shows the owner's photo and a hover lens turns the face into a cyan robot with mechanical eyes. Scrolling rolls the pages like a rotating drum through About, Skills, Work and Contact.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0907;--g:#d9b27c;--g2:#8f6a3a;--t:#efe6d8;--m:#a39682;--c:#00f0ff;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--t);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+.bn{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+#glow{position:fixed;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(#d9b27c26,transparent 65%);pointer-events:none;z-index:50;left:-999px;top:-999px}
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.top{position:absolute;inset:18px 22px auto;display:flex;justify-content:space-between;font-size:11px;color:var(--m);z-index:5;align-items:center}
+.top b{color:var(--g);font-size:22px}
+.big{position:absolute;top:9svh;left:0;right:0;text-align:center;font-size:clamp(78px,21vw,330px);line-height:.9;color:#e8cfa6;z-index:0}
+.photo{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,56svh);aspect-ratio:2/3;z-index:2;cursor:crosshair;-webkit-mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 68% at 50% 52%,#000 55%,transparent 100%);--mx:50%;--my:40%;--r:100px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.robot{position:absolute;inset:0;opacity:0;transition:opacity .25s;-webkit-mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 62%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--mx) var(--my),#000 62%,transparent 100%)}
+.photo.on .robot{opacity:1}
+.robot img{filter:grayscale(1) contrast(1.5) brightness(1.15) sepia(1) hue-rotate(140deg) saturate(5)}
+.robot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#00f0ff22 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,#00f0ff18 0 1px,transparent 1px 14px)}
+.robot svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.pulse{animation:pl 1.2s infinite alternate}@keyframes pl{to{opacity:.45}}
+.hl,.hr{position:absolute;z-index:4;bottom:7svh;font-size:12px;color:var(--m);line-height:1.6;max-width:30vw}
+.hl{left:22px}.hr{right:22px;text-align:right}
+.hl h2{font-size:clamp(24px,3.2vw,40px);color:var(--g);line-height:1;margin-bottom:8px}
+.hint{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:12px;font-size:11px;color:var(--g2)}
+/* drum */
+#drum{position:relative;height:400svh}
+.stage{position:sticky;top:0;height:100svh;perspective:1100px;overflow:hidden}
+.d3{position:absolute;inset:0;transform-style:preserve-3d}
+.pg{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vw,90px);background:radial-gradient(circle at 80% 20%,#d9b27c1c,transparent 50%),var(--bg);border-block:1px solid #d9b27c33}
+.pg h2{font-size:clamp(44px,8vw,120px);line-height:.95;color:#e8cfa6;margin-bottom:16px;max-width:14ch}
+.pg p{color:var(--m);max-width:46ch;line-height:1.6;font-size:15px}
+.lab{color:var(--g);font-size:13px;margin-bottom:10px}
+.stats{display:flex;gap:28px;margin-top:26px}.stats div{font-size:12px;color:var(--m)}.stats b{display:block;font-size:44px;color:var(--g)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:10px;max-width:760px}
+.row div{border-left:2px solid var(--g2);padding-left:12px;font-size:13px;color:var(--m)}.row b{display:block;color:var(--t);font-size:15px;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chips span{border:1px solid var(--g2);border-radius:99px;padding:6px 14px;font-size:12px;color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin-top:6px}
+.card{aspect-ratio:16/9;border:1px solid #d9b27c44;border-radius:10px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;color:var(--m);background:linear-gradient(135deg,#2a2016,#0f0c09);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--g);transform:translateY(-4px)}.card b{color:var(--t);font-size:15px}
+.mail{display:inline-block;margin-top:22px;border:1px solid var(--g);color:var(--g);padding:12px 24px;border-radius:99px;text-decoration:none;font-size:14px;align-self:flex-start;transition:.2s}
+.mail:hover{background:var(--g);color:#0b0907}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:20;opacity:0;transition:.3s}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d9b27c44}.dots i.a{background:var(--g);transform:scale(1.5)}
+footer{text-align:center;padding:30px;font-size:11px;color:var(--m)}
+@media(max-width:700px){.hl,.hr{display:none}.row,.grid{grid-template-columns:1fr}.grid .card:nth-child(n+3){display:none}.card{aspect-ratio:16/6}.stats b{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style></head><body>
+<div id="glow"></div>
+<header id="hero">
+<div class="top"><b class="bn">YN</b><span>WEB DESIGNER &amp; DIGITAL CREATOR</span><span class="bn" style="font-size:20px;color:var(--g)">2026</span></div>
+<h1 class="big bn">PORTFOLIO</h1>
+<div class="hl"><h2 class="bn">CREATIVE<br>WEB DESIGNER</h2>I design and build modern, high-converting websites that help brands stand out and grow.</div>
+<div class="hr">Design that inspires.<br>Code that performs.<br><br>India · worldwide</div>
+<div class="photo" id="photo">
+<img src="images/photo.jpg" alt="Portrait">
+<div class="robot"><img src="images/photo.jpg" alt="">
+<svg viewBox="0 0 1024 1536"><defs><filter id="gl"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#gl)" stroke="#00f0ff" fill="none" stroke-width="3">
+<g transform="translate(515 548)"><circle r="34" fill="#001418"/><circle r="22" stroke-dasharray="6 5"/><circle r="12" fill="#00f0ff" class="pulse"/><circle r="4" fill="#fff" stroke="none"/><path d="M-44 0H-30M30 0H44M0-44V-30M0 30V44"/></g>
+<g transform="translate(633 573)"><circle r="34" fill="#001418"/><circle r="22" stroke-dasharray="6 5"/><circle r="12" fill="#00f0ff" class="pulse"/><circle r="4" fill="#fff" stroke="none"/><path d="M-44 0H-30M30 0H44M0-44V-30M0 30V44"/></g>
+<g transform="translate(432 552)"><rect x="-20" y="-14" width="40" height="28" rx="8" fill="#001418"/><circle r="8" fill="#ff2a4d" stroke="none" class="pulse"/></g>
+<g transform="translate(712 580)"><rect x="-20" y="-14" width="40" height="28" rx="8" fill="#001418"/><circle r="8" fill="#ff2a4d" stroke="none" class="pulse"/></g>
+<path d="M452 552H480M552 556H599M670 578H692" stroke-dasharray="4 4"/></g></svg>
+</div></div>
+<div class="hint" id="hint">Hover over the face or the eyes</div>
+</header>
+
+<section id="drum"><div class="stage"><div class="d3" id="d3">
+<div class="pg"><div class="lab">ABOUT</div><h2 class="bn">Design that inspires.</h2><p>Hi, I’m [Your Name]. I build clean, fast, strategy-driven websites for brands, and I handle everything from the first idea to the live site.</p><div class="stats"><div><b class="bn">50+</b>projects</div><div><b class="bn">4 yrs</b>experience</div><div><b class="bn">30+</b>clients</div></div></div>
+<div class="pg"><div class="lab">SERVICES &amp; SKILLS</div><h2 class="bn">What I do</h2><div class="row"><div><b>Web design</b>Modern, responsive layouts</div><div><b>UI/UX design</b>User-centered experiences</div><div><b>Branding</b>A visual identity people remember</div><div><b>Development</b>Clean, fast code</div></div><div class="chips"><span>Figma</span><span>Webflow</span><span>WordPress</span><span>Photoshop</span><span>Illustrator</span><span>GSAP</span></div></div>
+<div class="pg"><div class="lab">SELECTED WORK</div><h2 class="bn">My projects</h2><div class="grid"><div class="card"><b>Luxora Watches</b>E-commerce · UI/UX</div><div class="card"><b>Interior Studio</b>Corporate website</div><div class="card"><b>FitZone Gym</b>Landing page</div><div class="card"><b>Café Aurora</b>Restaurant website</div></div></div>
+<div class="pg"><div class="lab">CONTACT</div><h2 class="bn">Let’s create something amazing</h2><p>hello@yourname.com<br>+91 00000 00000<br>Mumbai, India</p><a class="mail" href="mailto:hello@yourname.com">Send an email</a></div>
+</div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div></section>
+<footer>© 2026 [Your Name]. All rights reserved.</footer>
+<script>
+const $=s=>document.querySelector(s),ph=$('#photo'),gl=$('#glow');
+addEventListener('pointermove',e=>{gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px'});
+let touch=matchMedia('(hover:none)').matches,user=false;
+function setL(x,y){const r=ph.getBoundingClientRect();ph.style.setProperty('--mx',x-r.left+'px');ph.style.setProperty('--my',y-r.top+'px');ph.style.setProperty('--r',Math.max(70,r.width*.26)+'px')}
+ph.addEventListener('pointermove',e=>{user=true;setL(e.clientX,e.clientY);ph.classList.add('on');$('#hint').style.opacity=0});
+ph.addEventListener('pointerleave',()=>{user=false;if(!touch)ph.classList.remove('on')});
+function roam(t){if(touch&&!user){const r=ph.getBoundingClientRect();setL(r.left+r.width*(.55+Math.sin(t/900)*.2),r.top+r.height*(.37+Math.cos(t/1300)*.04));ph.classList.add('on')}requestAnimationFrame(roam)}
+if(touch){$('#hint').textContent='Touch the photo';requestAnimationFrame(roam)}
+const pages=[...document.querySelectorAll('.pg')],d3=$('#d3'),drum=$('#drum'),dots=[...document.querySelectorAll('#dots i')],dw=$('#dots');
+function upd(){const H=innerHeight,R=H/2,max=drum.offsetHeight-H,y=-drum.getBoundingClientRect().top,p=Math.min(3,Math.max(0,y/max*3));
+d3.style.transform=`translateZ(${-R}px) rotateX(${p*90}deg)`;
+pages.forEach((pg,i)=>{const d=Math.abs(i-p);pg.style.transform=`rotateX(${-i*90}deg) translateZ(${R}px) rotateY(${(i-p)*9}deg)`;pg.style.opacity=Math.max(0,1-d*1.15);pg.style.pointerEvents=d<.5?'auto':'none'});
+dots.forEach((x,i)=>x.classList.toggle('a',Math.round(p)==i));dw.style.opacity=(y>-H*.3&&y<max+H*.3)?1:0}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+</script></body></html>

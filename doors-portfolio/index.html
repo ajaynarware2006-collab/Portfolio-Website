@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Portfolio – UI/UX, Web &amp; Graphic Designer</title>
+    <meta name="claude:search"
+        content="Light cream personal portfolio for a designer. A hero says Hi I'm with a flipping role tag on a ring-binder card, four coloured doors with brass plaques open to reveal services, a Let's go back in time career timeline, selected projects and a contact call to action.">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f1ece1;
+            --ink: #14110e;
+            --mut: #6f675b;
+            --br: #c9a24d;
+            color-scheme: light;
+            box-sizing: border-box
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, system-ui, sans-serif;
+            overflow-x: hidden;
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        .sf {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-weight: 400
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 5vw 14px;
+            background: #f1ece1ee;
+            backdrop-filter: blur(8px);
+            font-size: 13px;
+            overflow-x: auto;
+            white-space: nowrap
+        }
+
+        nav a {
+            color: var(--mut);
+            text-decoration: none
+        }
+
+        nav a:hover {
+            color: var(--ink)
+        }
+
+        nav .av {
+            margin-left: auto;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            color: var(--ink);
+            font-size: 12px
+        }
+
+        nav .av i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2fb344;
+            animation: b 1.4s infinite
+        }
+
+        @keyframes b {
+            50% {
+                opacity: .3
+            }
+        }
+
+        section {
+            padding: 90px 5vw
+        }
+
+        #home {
+            min-height: calc(100svh - 52px);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 30px;
+            padding-top: 30px
+        }
+
+        h1 {
+            font-size: clamp(44px, 7.4vw, 112px);
+            line-height: .98;
+            font-weight: 800;
+            letter-spacing: -.04em
+        }
+
+        h1 span {
+            color: #b7ae9c
+        }
+
+        .tag {
+            position: relative;
+            display: inline-block;
+            margin: 14px 0 0;
+            background: #fff;
+            border-radius: 14px;
+            padding: 12px 26px;
+            box-shadow: 0 10px 0 #d9d2c1, 0 18px 30px #0002;
+            font-size: clamp(26px, 4vw, 56px);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            min-width: min(78vw, 460px)
+        }
+
+        .tag::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            top: -12px;
+            height: 18px;
+            background: repeating-linear-gradient(90deg, #3a342b 0 6px, transparent 6px 22px);
+            border-radius: 3px;
+            -webkit-mar : linear-gradient(#000, #000);
+            opacity: .85
+        }
+
+        .tag b {
+            display: inline-block;
+            animation: fl .6s
+        }
+
+        @keyframes fl {
+            from {
+                transform: rotateX(90deg);
+                opacity: 0
+            }
+        }
+
+        .cta {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 44px;
+            font-size: 14px
+        }
+
+        .btn {
+            background: var(--ink);
+            color: #fff;
+            border-radius: 99px;
+            padding: 12px 22px;
+            text-decoration: none;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .btn u {
+            width: 34px;
+            height: 18px;
+            border-radius: 99px;
+            background: #fff3;
+            position: relative
+        }
+
+        .btn u::after {
+            content: "";
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #fff;
+            top: 2px;
+            left: 2px;
+            transition: .3s
+        }
+
+        .btn:hover u::after {
+            left: 18px
+        }
+
+        .cta a.l {
+            color: var(--mut)
+        }
+
+        .pic {
+            justify-self: center;
+            width: min(100%, 420px);
+            aspect-ratio: 3/4;
+            border-radius: 220px 220px 24px 24px;
+            overflow: hidden;
+            background: #14110e;
+            box-shadow: 0 30px 60px #0003;
+            transition: transform .4s
+        }
+
+        .pic:hover {
+            transform: rotate(-2deg) scale(1.02)
+        }
+
+        .pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        h2 {
+            font-size: clamp(34px, 5.4vw, 76px);
+            letter-spacing: -.04em;
+            line-height: 1;
+            font-weight: 800;
+            margin-bottom: 46px
+        }
+
+        #doors {
+            background: #14110e;
+            color: #f1ece1;
+            border-radius: 36px 36px 0 0
+        }
+
+        .doors {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            perspective: 1400px;
+            max-width: 1100px;
+            margin: auto
+        }
+
+        .door {
+            position: relative;
+            aspect-ratio: 3/4.7;
+            border-radius: 140px 140px 10px 10px;
+            background: #0a0807;
+            border: 6px solid #2a241d
+        }
+
+        .in {
+            position: absolute;
+            inset: 0;
+            padding: 22% 14px 14px;
+            font-size: 12px;
+            color: #cfc6b6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            line-height: 1.5
+        }
+
+        .in b {
+            color: var(--br);
+            font-size: 15px
+        }
+
+        .leaf {
+            position: absolute;
+            inset: -6px;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #0003, transparent 20%), var(--c);
+            transform-origin: left center;
+            transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 34px;
+            cursor: pointer;
+            box-shadow: inset 0 0 0 10px #0002
+        }
+
+        .leaf::before {
+            content: "";
+            position: absolute;
+            right: 14px;
+            top: 55%;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--br);
+            box-shadow: 0 0 0 3px #0003
+        }
+
+        .plq {
+            background: linear-gradient(#e3c274, #a98334);
+            color: #2a1f08;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            padding: 7px 12px;
+            border-radius: 3px;
+            text-align: center
+        }
+
+        .door.open .leaf {
+            transform: rotateY(-108deg)
+        }
+
+        @media(hover:hover) {
+            .door:hover .leaf {
+                transform: rotateY(-108deg)
+            }
+        }
+
+        .tl {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .yr {
+            font-size: clamp(90px, 17vw, 240px);
+            font-weight: 800;
+            letter-spacing: -.06em;
+            line-height: .9
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+            flex-wrap: wrap
+        }
+
+        .tabs button {
+            border: 1px solid var(--ink);
+            background: none;
+            border-radius: 99px;
+            padding: 8px 18px;
+            font: inherit;
+            font-size: 13px;
+            cursor: pointer
+        }
+
+        .tabs button.a {
+            background: var(--ink);
+            color: #fff
+        }
+
+        .tc {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 40px #0001;
+            min-height: 230px
+        }
+
+        .tc h3 {
+            font-size: 24px;
+            letter-spacing: -.03em
+        }
+
+        .tc small {
+            color: var(--mut);
+            display: block;
+            margin: 4px 0 14px
+        }
+
+        .tc li {
+            margin: 0 0 8px 18px;
+            color: #4a4338;
+            font-size: 14px;
+            line-height: 1.5
+        }
+
+        .pj {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px
+        }
+
+        .pjc {
+            border-radius: 20px;
+            background: #14110e;
+            color: #f1ece1;
+            aspect-ratio: 4/3;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-image: radial-gradient(circle at 70% 20%, #c9a24d55, transparent 55%);
+            transition: transform .3s
+        }
+
+        .pjc:hover {
+            transform: translateY(-8px) rotate(-1deg)
+        }
+
+        .pjc b {
+            font-size: 20px
+        }
+
+        .pjc span {
+            font-size: 12px;
+            color: #b7ae9c
+        }
+
+        #contact {
+            text-align: center
+        }
+
+        #contact h2 {
+            margin-inline: auto;
+            max-width: 12ch;
+            font-size: clamp(44px, 9vw, 130px)
+        }
+
+        .soc {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: var(--mut)
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: var(--mut)
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(34px);
+            transition: .8s
+        }
+
+        .rv.in2 {
+            opacity: 1;
+            transform: none
+        }
+
+        @media(max-width:760px) {
+
+            #home,
+            .tl {
+                grid-template-columns: 1fr
+            }
+
+            .pic {
+                order: -1;
+                width: min(70vw, 300px)
+            }
+
+            .doors {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .pj {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 64px 5vw
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .rv {
+                opacity: 1;
+                transform: none
+            }
+
+            .leaf,
+            .tag b,
+            nav .av i {
+                animation: none;
+                transition: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a href="#home">Home</a><a href="#doors">Web Development</a><a href="#doors">App Development</a><a
+            href="#doors">UI/UX Design</a><a href="#doors">Graphic Design</a><a href="#story">My story</a><a
+            href="#contact">Contact</a><span class="av"><i></i>Available for work</span></nav>
+
+    <section id="home">
+        <div>
+            <h1>Hi, I’m <br>[Your Name].<br><span>I am a</span></h1>
+            <div class="tag"><b id="role">UI/UX Designer</b></div>
+            <div class="cta"><a class="btn" href="#contact">Start a project <u></u></a><a class="l" href="#work">See my
+                    work</a></div>
+        </div>
+        <div class="pic"><img src="images/photo.jpg" alt="Portrait of [Your Name]"></div>
+    </section>
+
+    <section id="doors">
+        <h2 class="rv">Magic happens<br><span class="sf">behind the doors</span></h2>
+        <div class="doors">
+            <div class="door rv">
+                <div class="in"><b>Web Development</b>Fast, responsive websites built with clean code, from landing
+                    pages to full CMS sites.</div>
+                <div class="leaf" style="--c:#2c4f8a">
+                    <div class="plq">WEB<br>DEVELOPMENT</div>
+                </div>
+            </div>
+            <div class="door rv">
+                <div class="in"><b>App Development</b>Mobile and web apps that feel smooth, from the first prototype to
+                    launch.</div>
+                <div class="leaf" style="--c:#5b4a7a">
+                    <div class="plq">APP<br>DEVELOPMENT</div>
+                </div>
+            </div>
+            <div class="door rv">
+                <div class="in"><b>UI/UX Design</b>Research, wireframes and polished interfaces that people enjoy using.
+                </div>
+                <div class="leaf" style="--c:#4f8a63">
+                    <div class="plq">UI/UX<br>DESIGN</div>
+                </div>
+            </div>
+            <div class="door rv">
+                <div class="in"><b>Graphic Design</b>Logos, brand identities, posters and social media visuals with a
+                    clear point of view.</div>
+                <div class="leaf" style="--c:#c8642a">
+                    <div class="plq">GRAPHIC<br>DESIGN</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="story">
+        <h2 class="rv">Let’s go back <span class="sf">in time.</span></h2>
+        <div class="tl rv">
+            <div>
+                <div class="yr" id="yr">2025</div>
+                <div class="tabs" id="tabs"></div>
+            </div>
+            <div class="tc" id="tc"></div>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2 class="rv">Selected <span class="sf">work</span></h2>
+        <div class="pj">
+            <div class="pjc rv"><b>Luxora Watches</b><span>E-commerce · UI/UX</span></div>
+            <div class="pjc rv"><b>Interior Studio</b><span>Corporate website</span></div>
+            <div class="pjc rv"><b>Café Aurora</b><span>Restaurant website</span></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="rv">Got a <span class="sf">project?</span></h2><a class="btn"
+            href="mailto:hello@yourname.com">hello@yourname.com</a>
+        <div class="soc"><span>LinkedIn</span><span>Instagram</span><span>Behance</span><span>+91 00000 00000</span>
+        </div>
+    </section>
+    <footer>© 2026 [Your Name]. All rights reserved.</footer>
+    <script>
+        const $ = s => document.querySelector(s);
+        const roles = ['UI/UX Designer', 'Web Developer', 'Graphic Designer', 'App Developer']; let ri = 0;
+        setInterval(() => { ri = (ri + 1) % roles.length; const b = $('#role'); b.textContent = roles[ri]; b.style.animation = 'none'; b.offsetWidth; b.style.animation = '' }, 2200);
+        document.querySelectorAll('.leaf').forEach(l => l.addEventListener('click', () => l.parentElement.classList.toggle('open')));
+        const T = {
+            2023: ['Freelance Designer', 'Self-employed', 'Started taking on small web and logo projects.|Learned Figma, Webflow and WordPress.'],
+            2024: ['UI/UX Design Intern', 'Your Company', 'Designed screens and prototypes for a mobile app.|Ran usability tests with real users.'],
+            2025: ['Graphic Designer Intern', 'Your Company', 'Created brand visuals and social media campaigns.|B.Tech, Computer Science · Your University.'],
+            2026: ['Web Designer & Developer', 'Freelance', 'Building high-converting websites for brands.|Available for new projects.']
+        };
+        function show(y) { $('#yr').textContent = y; const [t, c, l] = T[y]; $('#tc').innerHTML = `<h3>${t}</h3><small>${c} · ${y}</small><ul>${l.split('|').map(x => '<li>' + x + '</li>').join('')}</ul>`; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('a', b.textContent == y)) }
+        Object.keys(T).forEach(y => { const b = document.createElement('button'); b.textContent = y; b.onclick = () => show(y); $('#tabs').append(b) }); show(2025);
+        const io = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in2'); io.unobserve(x.target) } }), { threshold: .15 });
+        document.querySelectorAll('.rv').forEach((e, i) => { e.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(e) });
+    </script>
+</body>
+
+</html>
